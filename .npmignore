@@ -1,0 +1,12 @@
+src/
+tests/
+node_modules/
+coverage/
+.github/
+tsconfig.json
+tsup.config.ts
+vitest.config.ts
+CLAUDE.md
+*.log
+.DS_Store
+.env*
