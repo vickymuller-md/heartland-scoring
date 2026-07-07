@@ -4,6 +4,7 @@
 > of the risk stratification heuristic from the [HEARTLAND Protocol](https://doi.org/10.5281/zenodo.18566403)
 > for primary care-led heart failure management in rural and resource-limited settings.
 
+[![CI](https://github.com/vickymuller-md/heartland-scoring/actions/workflows/ci.yml/badge.svg)](https://github.com/vickymuller-md/heartland-scoring/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18566403-blue)](https://doi.org/10.5281/zenodo.18566403)
 
