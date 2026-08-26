@@ -190,6 +190,12 @@ clinical outcomes data**. Formal validation is an explicit next step defined in
 the research roadmap. Treat the score as decision-support guidance, not as a
 validated prognostic tool.
 
+## Software preservation
+
+Software Heritage snapshot (archived 2026-08-25): [`swh:1:snp:bcad7b62a3b296e9fd1074edc88e94f8f9d19319`](https://archive.softwareheritage.org/swh:1:snp:bcad7b62a3b296e9fd1074edc88e94f8f9d19319/)
+
+This persistent SWHID identifies the repository snapshot captured on that date; archival does not imply endorsement or validation.
+
 ## License
 
 [MIT](./LICENSE) — with an explicit "not a medical device" notice.
