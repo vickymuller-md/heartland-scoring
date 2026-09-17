@@ -1,10 +1,10 @@
 {
   "name": "heartland-scoring",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "HEARTLAND Risk Scoring Engine — pure TypeScript scoring for rural heart failure management. Implements Protocol v3.3 risk stratification (10 binary clinical variables, 3 tiers, care pathway recommendations).",
   "keywords": [
     "heart-failure",
-    "clinical-decision-support",
+    "implementation-toolkit",
     "risk-score",
     "rural-health",
     "heartland-protocol",

@@ -5,6 +5,15 @@ All notable changes to `heartland-scoring` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] — 2026-09-16
+
+### Changed
+
+- Terminology aligned with the published framework: comparison table, README and
+  keywords; no scoring change.
+- Archival DOI updated to the current HEARTLAND Implementation Toolkit record
+  ([10.5281/zenodo.19101219](https://doi.org/10.5281/zenodo.19101219)).
+
 ## [1.0.0] — 2026-04-16
 
 ### Added

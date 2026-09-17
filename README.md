@@ -1,15 +1,15 @@
 # heartland-scoring
 
 > HEARTLAND Risk Score engine — a pragmatic, dependency-free TypeScript implementation
-> of the risk stratification heuristic from the [HEARTLAND Protocol](https://doi.org/10.5281/zenodo.18566403)
+> of the risk stratification heuristic from the [HEARTLAND Protocol](https://doi.org/10.5281/zenodo.19101219)
 > for primary care-led heart failure management in rural and resource-limited settings.
 
 [![CI](https://github.com/vickymuller-md/heartland-scoring/actions/workflows/ci.yml/badge.svg)](https://github.com/vickymuller-md/heartland-scoring/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18566403-blue)](https://doi.org/10.5281/zenodo.18566403)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.19101219-blue)](https://doi.org/10.5281/zenodo.19101219)
 
-**Not a medical device.** Intended for healthcare professionals as a clinical
-decision support resource. Does not provide medical diagnoses or treatment
+**Not a medical device.** Intended for healthcare professionals as an educational
+implementation-support resource. Does not provide medical diagnoses or treatment
 recommendations. Not FDA-cleared, not HIPAA-certified. See [LICENSE](./LICENSE)
 for the full disclaimer.
 
@@ -24,7 +24,7 @@ variables with robust prognostic relevance in rural US settings. HEARTLAND
 fills that gap with 10 binary variables, a 0-18 score, 3 tiers, and explicit
 care pathways.
 
-This package lets EHR vendors, clinical decision support platforms, research
+This package lets EHR vendors, clinical software platforms, research
 tools, and custom dashboards compute the score programmatically without
 adopting the full reference application.
 
@@ -161,7 +161,7 @@ import type {
 - **Protocol**: HEARTLAND Protocol v3.3 — *Heart failure Evidence-based Access
   in Rural Treatment, Linking Advanced Network Delivery.*
 - **Publication**: Cureus (peer-reviewed, indexed PubMed/PMC/Scopus/Google Scholar).
-- **Archival DOI**: [10.5281/zenodo.18566403](https://doi.org/10.5281/zenodo.18566403)
+- **Archival DOI**: [10.5281/zenodo.19101219](https://doi.org/10.5281/zenodo.19101219)
 - **Author**: Vicky Muller Ferreira, MD
   ([ORCID 0009-0009-1099-5690](https://orcid.org/0009-0009-1099-5690))
 - **Reference application**: [heartland-app](https://github.com/vickymuller-md/heartland-app)
@@ -177,7 +177,7 @@ If you use this package in research or clinical work, please cite:
                   Heart Failure Management},
   year         = 2026,
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.18566403},
+  doi          = {10.5281/zenodo.19101219},
   url          = {https://github.com/vickymuller-md/heartland-scoring}
 }
 ```
@@ -187,7 +187,7 @@ If you use this package in research or clinical work, please cite:
 The HEARTLAND Risk Stratification Framework is a **pragmatic heuristic** derived
 from the published protocol. It has **not yet been validated against prospective
 clinical outcomes data**. Formal validation is an explicit next step defined in
-the research roadmap. Treat the score as decision-support guidance, not as a
+the research roadmap. Treat the score as implementation-support guidance, not as a
 validated prognostic tool.
 
 ## Software preservation
