@@ -5,6 +5,22 @@ All notable changes to `heartland-scoring` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2] — 2026-09-29 (candidate, unpublished)
+
+### Fixed
+
+- Declare Zod as required by the existing ESM/CJS entry point, matching its
+  validation export; no scoring formula, threshold or export is changed.
+- Separate the Cureus article, Toolkit archive and historical software DOI.
+- Correct the quick-start example total to 12, matching its unchanged inputs.
+- Describe ten weighted criteria with Boolean inputs and clarify that the
+  existing form defaults are not a clinical missing-data policy.
+- Add package-contract regressions and exhaust all 1,024 complete Boolean
+  combinations against frozen weights and tier boundaries.
+
+Existing v1.0.0/v1.0.1 tags and historical archives are not replaced. Publication
+of this candidate, downstream pins and the corresponding archive are separate.
+
 ## [1.0.1] — 2026-09-16
 
 ### Changed

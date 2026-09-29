@@ -4,8 +4,8 @@
  * 10 boolean fields matching RiskInput interface, all defaulting to false.
  * Used by React Hook Form + zodResolver for the calculator form.
  *
- * Zod is an optional peer dependency. If consumers don't need runtime
- * validation, they can avoid installing `zod` and skip importing this module.
+ * The package entry point exports this module, so Zod is a required peer
+ * dependency even when a consumer only calls the pure scoring functions.
  */
 
 import { z } from 'zod';

@@ -1,12 +1,12 @@
 # heartland-scoring
 
-> HEARTLAND Risk Score engine — a pragmatic, dependency-free TypeScript implementation
+> HEARTLAND Risk Score engine — a pragmatic TypeScript implementation
 > of the risk stratification heuristic from the [HEARTLAND Protocol](https://doi.org/10.5281/zenodo.19101219)
 > for primary care-led heart failure management in rural and resource-limited settings.
 
 [![CI](https://github.com/vickymuller-md/heartland-scoring/actions/workflows/ci.yml/badge.svg)](https://github.com/vickymuller-md/heartland-scoring/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.19101219-blue)](https://doi.org/10.5281/zenodo.19101219)
+[![Toolkit v3.3 DOI](https://img.shields.io/badge/Toolkit_v3.3_DOI-10.5281%2Fzenodo.19101219-blue)](https://doi.org/10.5281/zenodo.19101219)
 
 **Not a medical device.** Intended for healthcare professionals as an educational
 implementation-support resource. Does not provide medical diagnoses or treatment
@@ -21,7 +21,8 @@ The HEARTLAND Protocol publishes a clinical implementation toolkit for
 rural heart failure management. Existing risk scores (MAGGIC, GWTG-HF, SHFM)
 are prognostic and omit **distance to care** and **social support** — two
 variables with robust prognostic relevance in rural US settings. HEARTLAND
-fills that gap with 10 binary variables, a 0-18 score, 3 tiers, and explicit
+represents these criteria with 10 weighted variables captured as Boolean inputs,
+a 0-18 score, 3 tiers, and explicit
 care pathways.
 
 This package lets EHR vendors, clinical software platforms, research
@@ -31,13 +32,13 @@ adopting the full reference application.
 ## Installation
 
 ```bash
-npm install heartland-scoring
-# optionally, for runtime input validation:
-npm install zod
+npm install heartland-scoring zod
 ```
 
-Zod is an **optional peer dependency**. Only needed if you import `riskInputSchema`.
-Core scoring has zero runtime dependencies.
+Zod is a **required peer dependency** of the public entry point, which exports
+`riskInputSchema` in both ESM and CJS. The scoring functions themselves are pure;
+importing the package still loads its validation module. This declaration is
+corrected in candidate v1.0.2 without changing weights, thresholds or exports.
 
 ## Quick start
 
@@ -57,7 +58,7 @@ const result = calculateRiskScore({
   livesAloneOrLimitedSupport: true,
 });
 
-console.log(result.totalScore);              // 14
+console.log(result.totalScore);              // 12
 console.log(result.tier);                    // 'high'
 console.log(result.tierLabel);               // 'High'
 console.log(result.carePathway.followUp);    // 'Cardiology input before discharge; 48-hour phone follow-up'
@@ -66,7 +67,6 @@ console.log(result.breakdown);               // per-variable contribution array
 
 ## Risk variables (Protocol v3.3, Table 1)
 
-|-|-|-|-|
 | Variable | Points | Category | Key |
 |-|-|-|-|
 | Age ≥ 75 years | 2 | Clinical | `ageOver75` |
@@ -84,7 +84,6 @@ console.log(result.breakdown);               // per-variable contribution array
 
 ## Tiers and care pathways
 
-|-|-|-|-|-|
 | Score | Tier | Follow-up | Monitoring | Support |
 |-|-|-|-|-|
 | 0–4 | `low` | PCP within 14 days | Basic self-monitoring | Standard discharge |
@@ -124,9 +123,14 @@ publications and internal justification documents.
 Tailwind CSS utility classes per tier (`bg`, `border`, `badge`, `text`). Ignore
 this export if you're not using Tailwind.
 
-### `riskInputSchema` (optional, requires `zod`)
+### `riskInputSchema` (validation export)
 
 Zod schema for runtime validation of a `RiskInput`. All fields default to `false`.
+
+Missing inputs are not evidence of absent risk. These existing defaults support
+the calculator's unchecked form state, not a missing-data policy. Callers must
+verify that all ten criteria have been assessed before interpreting a score;
+unknown clinical values must not be silently converted to negative findings.
 
 ```typescript
 import { riskInputSchema } from 'heartland-scoring';
@@ -160,15 +164,22 @@ import type {
 
 - **Protocol**: HEARTLAND Protocol v3.3 — *Heart failure Evidence-based Access
   in Rural Treatment, Linking Advanced Network Delivery.*
-- **Publication**: Cureus (peer-reviewed, indexed PubMed/PMC/Scopus/Google Scholar).
-- **Archival DOI**: [10.5281/zenodo.19101219](https://doi.org/10.5281/zenodo.19101219)
+- **Underlying article**: [Cureus 18(3):e104817](https://doi.org/10.7759/cureus.104817),
+  also available in [PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC13052364/).
+- **Toolkit v3.3 archive**: [10.5281/zenodo.19101219](https://doi.org/10.5281/zenodo.19101219).
+  This is the protocol archive, not the software package DOI.
+- **Historical software v1.0.0 archive**: [10.5281/zenodo.19634995](https://doi.org/10.5281/zenodo.19634995).
+  This does not identify candidate v1.0.2 or prove its publication.
 - **Author**: Vicky Muller Ferreira, MD
   ([ORCID 0009-0009-1099-5690](https://orcid.org/0009-0009-1099-5690))
 - **Reference application**: [heartland-app](https://github.com/vickymuller-md/heartland-app)
 
 ## Citation
 
-If you use this package in research or clinical work, please cite:
+For the historical archived software v1.0.0, cite the software record below.
+For a later checkout or installed package, record its actual version and commit;
+do not assign the v1.0.0 DOI to unarchived code. Cite the article separately for
+the framework, without implying prospective validation.
 
 ```bibtex
 @software{heartland_scoring_2026,
@@ -177,7 +188,8 @@ If you use this package in research or clinical work, please cite:
                   Heart Failure Management},
   year         = 2026,
   publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.19101219},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.19634995},
   url          = {https://github.com/vickymuller-md/heartland-scoring}
 }
 ```

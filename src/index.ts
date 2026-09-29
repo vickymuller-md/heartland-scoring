@@ -2,10 +2,11 @@
  * heartland-scoring — public API barrel
  *
  * HEARTLAND Risk Score Engine for rural heart failure management.
- * Source: Protocol v3.3, Cureus publication (DOI 10.5281/zenodo.19101219).
+ * Sources: Toolkit v3.3 (10.5281/zenodo.19101219);
+ * underlying article: Cureus 10.7759/cureus.104817.
  *
- * Core scoring is dependency-free. Zod validation (riskInputSchema) is
- * available via an optional peer dependency on `zod`.
+ * The scoring functions are pure. This public entry point also exports
+ * riskInputSchema and therefore requires the `zod` peer dependency at runtime.
  */
 
 export { calculateRiskScore, classifyTier } from './engine.js';

@@ -1,7 +1,7 @@
 {
   "name": "heartland-scoring",
-  "version": "1.0.1",
-  "description": "HEARTLAND Risk Scoring Engine — pure TypeScript scoring for rural heart failure management. Implements Protocol v3.3 risk stratification (10 binary clinical variables, 3 tiers, care pathway recommendations).",
+  "version": "1.0.2",
+  "description": "HEARTLAND Risk Scoring Engine — TypeScript implementation of a proposed framework pending validation (10 weighted criteria, 0–18 points, 3 tiers). Zod is required by the public entry point.",
   "keywords": [
     "heart-failure",
     "implementation-toolkit",
@@ -59,11 +59,6 @@
   },
   "peerDependencies": {
     "zod": "^4"
-  },
-  "peerDependenciesMeta": {
-    "zod": {
-      "optional": true
-    }
   },
   "devDependencies": {
     "@types/node": "^25.5.0",
