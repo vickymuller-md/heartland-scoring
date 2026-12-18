@@ -115,6 +115,8 @@ Full care pathway text per tier (follow-up, monitoring, support, description).
 
 ### `COMPARISON_TABLE_DATA`
 
+The local 1.0.3-rc.1 candidate updates Table 6 for the v3.5.0-rc.1 implementation toolkit. Rurality codes contextualize access and never enter the score. The comparison does not rank feasibility. See the [original SHFM report](https://pubmed.ncbi.nlm.nih.gov/16534009/) for survival horizons. The scoring API, weights and cutoffs are unchanged.
+
 Feature-by-feature comparison with MAGGIC, GWTG-HF, and SHFM — useful for
 publications and internal justification documents.
 

@@ -1,6 +1,6 @@
 {
   "name": "heartland-scoring",
-  "version": "1.0.2",
+  "version": "1.0.3-rc.1",
   "description": "HEARTLAND Risk Scoring Engine — TypeScript implementation of a proposed framework pending validation (10 weighted criteria, 0–18 points, 3 tiers). Zod is required by the public entry point.",
   "keywords": [
     "heart-failure",
